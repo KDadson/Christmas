@@ -1,0 +1,1110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Merry Christmas</title>
+
+    <!-- INTERNAL CSS -->
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            overscroll-behavior: none;
+        }
+
+        body {
+            height: 100vh;
+            height: 100dvh;
+            background: radial-gradient(
+                ellipse at bottom,
+                #164b3c,
+                #061722,
+                #020810
+            );
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            position: relative;
+            text-align: center;
+            z-index: 2;
+            padding: clamp(8px, 2vh, 24px) 15px;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* CHRISTMAS HEADING */
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(38px, 8vw, 85px);
+            color: #ffdf91;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px gold;
+            }
+
+            to {
+                text-shadow:
+                    0 0 20px gold,
+                    0 0 40px orange,
+                    0 0 60px #ffb300;
+            }
+        }
+
+        .subtitle {
+            margin-top: 15px;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: #ffe3a5;
+        }
+
+        .surprise-text {
+            margin: 20px 0 25px;
+            font-family: Georgia, serif;
+            font-size: 19px;
+            font-style: italic;
+            color: #e6e9df;
+        }
+
+        /* CHRISTMAS TREE */
+
+        .tree {
+            position: relative;
+            width: 300px;
+            height: 330px;
+            margin: 25px auto;
+        }
+
+        .star {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 55px;
+            color: gold;
+            z-index: 5;
+            animation: glow 1s infinite alternate;
+        }
+
+        .layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: solid transparent;
+            border-right: solid transparent;
+            border-bottom: solid #087c43;
+            filter: drop-shadow(0 0 8px #126a42);
+        }
+
+        .layer1 {
+            top: 40px;
+            border-left-width: 65px;
+            border-right-width: 65px;
+            border-bottom-width: 100px;
+            z-index: 3;
+        }
+
+        .layer2 {
+            top: 85px;
+            border-left-width: 100px;
+            border-right-width: 100px;
+            border-bottom-width: 135px;
+            z-index: 2;
+        }
+
+        .layer3 {
+            top: 145px;
+            border-left-width: 140px;
+            border-right-width: 140px;
+            border-bottom-width: 145px;
+            z-index: 1;
+        }
+
+        .trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35px;
+            height: 50px;
+            background: #79502d;
+            border-radius: 4px;
+        }
+
+        /* CHRISTMAS LIGHTS */
+
+        .light {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            z-index: 4;
+            animation: blink 1s infinite alternate;
+        }
+
+        @keyframes blink {
+            from {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            to {
+                opacity: 0.3;
+                transform: scale(0.7);
+            }
+        }
+
+        /* CHRISTMAS GIFTS */
+
+        .gifts {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            font-size: 45px;
+            z-index: 5;
+        }
+
+        /* GIFT BUTTON */
+
+        button {
+            padding: 15px 30px;
+            border: 1px solid gold;
+            border-radius: 30px;
+            background: linear-gradient(
+                135deg, #e63946, #950c26
+            );
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 20px #e6394644;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 30px #e63946;
+        }
+
+        /* SNOWFALL */
+
+        .snowflake {
+            position: fixed;
+            top: -30px;
+            color: white;
+            pointer-events: none;
+            z-index: 1;
+            animation: snowfall linear infinite;
+        }
+
+        @keyframes snowfall {
+            from {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            to {
+                transform:
+                    translateY(110vh)
+                    translateX(60px)
+                    rotate(360deg);
+            }
+        }
+
+        /* BACKGROUND STARS */
+
+        .background-star {
+            position: fixed;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from {
+                opacity: 0.1;
+            }
+
+            to {
+                opacity: 0.9;
+                box-shadow: 0 0 8px white;
+            }
+        }
+
+        /* CHRISTMAS POPUP */
+
+        .popup {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 20px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+
+        .popup-content {
+            background: linear-gradient(
+                135deg, #123c2c, #071c18
+            );
+            border: 1px solid gold;
+            border-radius: 25px;
+            padding: 40px 25px;
+            max-width: 500px;
+            max-height: calc(100dvh - 40px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            text-align: center;
+            animation: appear 0.6s ease;
+            box-shadow: 0 0 40px #ffd70033;
+        }
+
+        .popup-content h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(28px, 6vw, 40px);
+            color: #ffdf91;
+            margin: 15px 0;
+            animation: glow 2s infinite alternate;
+        }
+
+        .popup-content p {
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-size: 17px;
+        }
+
+        @keyframes appear {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* ANIMATED HEART */
+
+        .heart {
+            font-size: 50px;
+            margin-bottom: 20px;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.2);
+            }
+
+            50% {
+                transform: scale(1);
+            }
+
+            75% {
+                transform: scale(1.15);
+            }
+        }
+
+        /* CONFETTI */
+
+        .confetti {
+            position: fixed;
+            top: -20px;
+            width: 10px;
+            height: 15px;
+            z-index: 110;
+            pointer-events: none;
+            animation: celebrate 4s linear forwards;
+        }
+
+        @keyframes celebrate {
+            to {
+                transform:
+                    translateY(110vh)
+                    rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        footer {
+            margin-top: 35px;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #b6c9c3;
+        }
+
+        @media (max-width: 340px) {
+            .tree {
+                transform: scale(0.85);
+                transform-origin: center;
+                margin-left: calc((100% - 300px) / 2);
+            }
+        }
+
+        /* Keep the main scene inside shorter screens without page scrolling. */
+        @media (max-height: 760px) {
+            .container { gap: 0; padding-top: 6px; padding-bottom: 6px; }
+            .tree { transform: scale(0.82); transform-origin: center; margin-top: -2px; margin-bottom: -18px; }
+            .surprise-text { margin: 8px 0 12px; }
+            footer { margin-top: 14px; }
+        }
+
+        @media (max-height: 600px) {
+            h1 { font-size: clamp(30px, 6vh, 48px); }
+            .subtitle { margin-top: 5px; }
+            .tree { transform: scale(0.65); margin-top: -38px; margin-bottom: -48px; }
+            .surprise-text { font-size: 15px; margin: 4px 0 8px; }
+            button { padding: 11px 22px; }
+            footer { margin-top: 8px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .snowflake, .confetti {
+                display: none;
+            }
+        }
+
+
+        /* CAMERON'S PORTRAIT */
+        .portrait {
+            display: block;
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+            border: 3px solid #ffdf91;
+            box-shadow: 0 0 25px #ffd70055;
+            margin: 20px auto 12px;
+            animation: appear 0.9s ease;
+        }
+        .popup-content .portrait-caption {
+            font-family: Georgia, serif;
+            font-style: italic;
+            color: #ffdf91;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        /* FULL-SCREEN CHRISTMAS MESSAGE: same viewport format as page one */
+        .popup {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            padding: 0;
+            overflow: hidden;
+            display: none;
+            align-items: stretch;
+            justify-content: center;
+            background: radial-gradient(
+                ellipse at bottom,
+                #164b3c,
+                #061722,
+                #020810
+            );
+            backdrop-filter: none;
+            overscroll-behavior: none;
+        }
+
+        .popup-content {
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            max-width: none;
+            max-height: 100%;
+            margin: 0;
+            padding: clamp(20px, 4vh, 44px) clamp(16px, 5vw, 80px);
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overflow-wrap: anywhere;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 223, 145, .55) transparent;
+        }
+
+        .popup-content h2,
+        .popup-content p {
+            width: 100%;
+            max-width: 900px;
+            overflow-wrap: anywhere;
+            word-break: normal;
+        }
+
+        .popup-content .portrait {
+            flex: 0 0 auto;
+            max-width: min(150px, 35vw);
+        }
+
+        .popup-content .heart {
+            flex: 0 0 auto;
+        }
+
+        @media (max-width: 480px) {
+            .popup-content {
+                padding: 22px 18px;
+            }
+
+            .popup-content p {
+                font-size: 16px;
+                line-height: 1.65;
+            }
+        }
+
+        @media (max-height: 700px) {
+            .popup-content {
+                justify-content: flex-start;
+                padding-top: 16px;
+                padding-bottom: 16px;
+            }
+
+            .popup-content .portrait {
+                width: 120px;
+                height: 120px;
+                margin-top: 10px;
+            }
+
+            .popup-content h2 {
+                margin-top: 8px;
+                margin-bottom: 8px;
+            }
+        }
+
+
+
+        /* TWELVE LITTLE THINGS - GIFT SELECTION */
+        .popup {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            padding: 16px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            z-index: 100;
+            background: radial-gradient(ellipse at bottom, #164b3c, #061722, #020810);
+            overscroll-behavior: none;
+        }
+
+        .popup-content {
+            width: min(900px, calc(100vw - 32px));
+            max-width: 900px;
+            max-height: calc(100vh - 32px);
+            max-height: calc(100dvh - 32px);
+            min-width: 0;
+            margin: auto;
+            padding: 20px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background: linear-gradient(135deg, #0e2a20, #0b211a);
+            border: 1px solid rgba(201, 166, 75, .75);
+            border-radius: 24px;
+            box-shadow: 0 0 35px rgba(255, 215, 0, .12);
+            text-align: center;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 223, 145, .55) transparent;
+            animation: appear .45s ease;
+        }
+
+        .gift-heading {
+            width: 100%;
+            color: #ffdf91;
+            font-family: Georgia, serif;
+            font-size: clamp(23px, 4vw, 30px);
+            line-height: 1.25;
+            margin: 0 0 14px;
+            text-align: center;
+            animation: glow 2s infinite alternate;
+        }
+
+        .gift-subtitle {
+            color: #e8dcbf;
+            font-size: 15px;
+            margin: 0 0 16px;
+            text-align: center;
+        }
+
+        .message-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 9px;
+            width: 100%;
+        }
+
+        .gift-card {
+            min-width: 0;
+            min-height: 84px;
+            padding: 12px 8px;
+            background: #174633;
+            border: 1px solid #b99a50;
+            border-radius: 14px;
+            color: #ffdf91;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            box-shadow: none;
+            transition: background .25s, transform .25s;
+        }
+
+        .gift-card:hover {
+            background: #226044;
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px #e6c56a44;
+        }
+
+        .gift-card:focus-visible,
+        .popup-content button:focus-visible {
+            outline: 2px solid #ffdf91;
+            outline-offset: 3px;
+        }
+
+        .gift-number {
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .gift-icon { font-size: 20px; }
+
+        .gift-footer {
+            color: #e8dcbf;
+            font-size: 13px;
+            margin: 16px 0 0;
+            text-align: center;
+        }
+
+        #messageView {
+            display: none;
+            width: 100%;
+            text-align: center;
+        }
+
+        #messageView h2 {
+            color: #ffdf91;
+            font-family: Georgia, serif;
+            font-size: clamp(25px, 5vw, 38px);
+            line-height: 1.25;
+            margin: 12px auto;
+            animation: glow 2s infinite alternate;
+        }
+
+        .message-number {
+            color: #e6c56a;
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        .message-text {
+            width: 100%;
+            max-width: 700px;
+            color: white;
+            font-size: 17px;
+            line-height: 1.85;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+            margin: 20px auto;
+        }
+
+        .message-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .message-actions button { margin: 0; }
+
+        .back-button {
+            background: #174633;
+            border: 1px solid #c9a64b;
+            color: #ffdf91;
+            box-shadow: none;
+        }
+
+        .message-actions .close-message-button {
+            background: linear-gradient(135deg, #e63946, #950c26);
+        }
+
+        .message-portrait {
+            display: block;
+            width: 180px;
+            height: 210px;
+            max-width: 35vw;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+            border: 3px solid #ffdf91;
+            box-shadow: 0 0 25px #ffd70055;
+            margin: 18px auto 10px;
+        }
+
+        .message-portrait-caption {
+            color: #ffdf91;
+            font-family: Georgia, serif;
+            font-size: 15px;
+            font-style: italic;
+            margin: 0 0 18px;
+        }
+
+        @media (max-width: 600px) {
+            .popup { padding: 10px; }
+            .popup-content {
+                width: calc(100vw - 20px);
+                max-height: calc(100dvh - 20px);
+                padding: 18px 12px;
+                border-radius: 18px;
+            }
+            .message-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+            .gift-card { min-height: 76px; }
+            .message-text { font-size: 15px; line-height: 1.75; }
+            .message-portrait { width: 120px; height: 120px; }
+        }
+
+
+/* REFINED, CENTERED MESSAGE EXPERIENCE */
+.popup { padding: clamp(12px, 3vw, 28px); }
+.popup-content { width: min(760px, 100%); max-width: 760px; max-height: calc(100dvh - 40px); padding: clamp(22px, 4vw, 44px); border-radius: 26px; background: linear-gradient(150deg, #103528 0%, #0a211c 100%); border: 1px solid rgba(255,223,145,.65); box-shadow: 0 0 50px rgba(255,215,0,.11); }
+#messageView { max-width: 630px; margin-inline: auto; }
+#messageView .message-number { font-size: 12px; letter-spacing: 4px; color: #e8c775; font-weight: 600; margin-bottom: 14px; }
+#messageView #messageTitle { font-family: Georgia,serif; font-size: clamp(29px,5vw,44px); line-height: 1.15; margin: 0 auto 20px; color: #ffdf91; }
+#messageView .message-portrait { width: 210px; height: 210px; max-width: min(210px, 65vw); margin: 0 auto 12px; border: 3px solid #ffdf91; box-shadow: 0 0 25px rgba(255,215,0,.28); }
+#messageView .message-portrait-caption { font-size: clamp(17px,2.5vw,22px); margin: 0 auto 22px; }
+#messageView .message-text { max-width: 570px; font-size: clamp(15px,1.65vw,18px); line-height: 1.75; white-space: pre-line; margin: 0 auto 24px; text-align: center; color: #f8faf7; }
+#messageView > .gift-heading { font-size: clamp(23px,3.4vw,32px); margin: 10px auto 20px; }
+#messageView .message-actions { margin-top: 10px; gap: 12px; }
+#messageView .message-actions button { font-size: 14px; padding: 12px 22px; }
+@media (max-width: 600px) {
+  .popup { padding: 12px; }
+  .popup-content { width: 100%; max-height: calc(100dvh - 24px); padding: 24px 18px; border-radius: 20px; }
+  #messageView .message-text { font-size: 15px; line-height: 1.7; }
+  #messageView .message-actions button { padding: 11px 16px; }
+  #messageView .message-portrait { width: 175px; height: 175px; max-width: 65vw; }
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <div id="snow"></div>
+    <div id="stars"></div>
+
+    <main class="container">
+
+        <h1>Merry Christmas</h1>
+
+        <p class="subtitle">
+            Some stories deserve another chapter.
+        </p>
+
+        <!-- CHRISTMAS TREE -->
+
+        <div class="tree" id="tree">
+
+            <div class="star">★</div>
+
+            <div class="layer layer1"></div>
+            <div class="layer layer2"></div>
+            <div class="layer layer3"></div>
+
+            <div class="trunk"></div>
+
+            <div class="gifts">
+                <span>🎁</span>
+                <span>🎁</span>
+            </div>
+
+        </div>
+
+        <p class="surprise-text">
+            A little Christmas surprise, just for you.
+        </p>
+
+        <button id="giftButton" onclick="openGift()">
+            🎁 Open Your Christmas Gift
+        </button>
+
+        <footer>
+            MADE WITH YOU IN MIND
+        </footer>
+
+    </main>
+
+    <!-- TWELVE LITTLE THINGS - CHRISTMAS MESSAGE EXPERIENCE -->
+    <div class="popup" id="popup"
+         role="dialog" aria-modal="true"
+         aria-label="12 Things I Like About You">
+
+        <div class="popup-content">
+
+            <!-- GIFT SELECTION SCREEN -->
+            <section id="giftSelection">
+                <h2 class="gift-heading">12 Things I Like About You</h2>
+                <p class="gift-subtitle">A little something for every moment.</p>
+
+                <div class="message-grid" id="messageGrid">
+                    <!-- The twelve gift buttons are created by JavaScript. -->
+                </div>
+
+                <p class="gift-footer">
+                    12 little messages. Each with its own meaning. 🎄
+                </p>
+            </section>
+
+            <!-- INDIVIDUAL MESSAGE SCREEN: each gift uses its own image -->
+            <section id="messageView" aria-live="polite">
+                <div class="message-number" id="messageNumber">MESSAGE 01 OF 12</div>
+                <h2 id="messageTitle">A Lovely Surprise ❤️</h2>
+
+                <img class="message-portrait" id="messagePortrait" src="gift01.jpg" alt="Photo for this Christmas message">
+                <p class="message-portrait-caption">Hey, handsome!</p>
+
+                <p class="message-text" id="messageText"></p>
+                <h2 class="gift-heading">MERRY CHRISTMAS🎄✨</h2>
+
+                <div class="message-actions">
+                    <button type="button" class="back-button" onclick="showGiftGrid()">
+                        ← Back to Gifts
+                    </button>
+                    <button type="button" class="close-message-button" onclick="closeGift()">
+                        CLOSE ❤️
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- INTERNAL JAVASCRIPT -->
+
+    <script>
+
+        // GENERATE SNOWFLAKES
+
+        const snowContainer =
+            document.getElementById("snow");
+
+        for (let i = 0; i < 100; i++) {
+
+            const snowflake =
+                document.createElement("div");
+
+            snowflake.className = "snowflake";
+
+            snowflake.textContent =
+                Math.random() > 0.5 ? "❄" : "•";
+
+            snowflake.style.left =
+                Math.random() * 100 + "vw";
+
+            snowflake.style.fontSize =
+                Math.random() * 15 + 5 + "px";
+
+            snowflake.style.opacity =
+                Math.random();
+
+            snowflake.style.animationDuration =
+                Math.random() * 7 + 4 + "s";
+
+            snowflake.style.animationDelay =
+                -Math.random() * 10 + "s";
+
+            snowContainer.appendChild(snowflake);
+        }
+
+
+        // GENERATE TWINKLING STARS
+
+        const stars =
+            document.getElementById("stars");
+
+        for (let i = 0; i < 80; i++) {
+
+            const star =
+                document.createElement("div");
+
+            star.className = "background-star";
+
+            const size = Math.random() * 3 + 1;
+
+            star.style.width = size + "px";
+            star.style.height = size + "px";
+
+            star.style.left =
+                Math.random() * 100 + "vw";
+
+            star.style.top =
+                Math.random() * 100 + "vh";
+
+            star.style.animationDelay =
+                Math.random() * 3 + "s";
+
+            stars.appendChild(star);
+        }
+
+
+        // CHRISTMAS TREE LIGHTS
+
+        const tree =
+            document.getElementById("tree");
+
+        const colors = [
+            "#ff1744",
+            "#ffea00",
+            "#00e5ff",
+            "#ff9100",
+            "#e040fb",
+            "#ffffff"
+        ];
+
+        const positions = [
+            [145, 85],
+            [120, 115],
+            [170, 115],
+            [145, 145],
+            [100, 170],
+            [190, 170],
+            [125, 190],
+            [165, 200],
+            [75, 230],
+            [215, 230],
+            [110, 245],
+            [180, 245],
+            [145, 270],
+            [45, 270],
+            [250, 270]
+        ];
+
+        positions.forEach(position => {
+
+            const light =
+                document.createElement("div");
+
+            light.className = "light";
+
+            const color = colors[
+                Math.floor(Math.random() * colors.length)
+            ];
+
+            light.style.left = position[0] + "px";
+            light.style.top = position[1] + "px";
+
+            light.style.background = color;
+
+            light.style.boxShadow =
+                `0 0 10px ${color}, 0 0 20px ${color}`;
+
+            light.style.animationDelay =
+                Math.random() * 2 + "s";
+
+            tree.appendChild(light);
+        });
+
+
+        // TWELVE LITTLE THINGS - MESSAGE CONTENT
+        // Gift 01 contains your existing Christmas message.
+        // Gifts 02-12 are ready for your next messages.
+
+        const christmasMessages = [
+        // Change each image filename to the corresponding photo in this HTML file's folder.
+        // Example: gift01.jpg, gift02.jpg, ... gift12.jpg.
+            {
+                image: "cameron.JPG",
+                text: `The first thing that made me like you was your sense of responsibility.
+
+Watching how you treat your mum and auntie was my first green flag. 
+The way you made sure they had everything they needed to start their day showed me how thoughtful and caring you are.
+
+You have so much patience, compassion, respect and love for them. And the way you put your phone aside to give them your 
+undivided attention when they spoke to you? That was beautiful. 
+Honestly, I could sit back and watch you win Son of the Year. 
+
+And that Thanksgiving prayer you said? It was so cute, heartwarming and, dare I say, HOT! I genuinely wish I had recorded you saying it.
+Thank you all for teching me how to throw an American football.
+And you good Sir owe me a beach wrestling match , I have a Backdrop beef to settle with you 😂 `
+            }
+
+
+
+
+
+
+
+
+        ];
+
+
+        // CREATE THE TWELVE GIFT BUTTONS
+        const messageGrid = document.getElementById("messageGrid");
+
+        christmasMessages.forEach((message, index) => {
+            const gift = document.createElement("button");
+            const number = String(index + 1).padStart(2, "0");
+
+            gift.type = "button";
+            gift.className = "gift-card";
+            gift.innerHTML = `
+                <span class="gift-number">${number}</span>
+                <span class="gift-icon" aria-hidden="true">🎁</span>
+            `;
+            gift.setAttribute("aria-label", `Open Christmas message ${number}`);
+            gift.addEventListener("click", () => showMessage(index));
+            messageGrid.appendChild(gift);
+        });
+
+
+        // OPEN THE CHRISTMAS GIFT SELECTION
+        function openGift() {
+            const popup = document.getElementById("popup");
+            popup.style.display = "flex";
+            showGiftGrid();
+            createConfetti();
+        }
+
+
+        // SHOW THE TWELVE GIFT BUTTONS
+        function showGiftGrid() {
+            document.getElementById("giftSelection").style.display = "block";
+            document.getElementById("messageView").style.display = "none";
+            document.querySelector(".popup-content").scrollTop = 0;
+        }
+
+
+        // SHOW THE SELECTED MESSAGE
+        function showMessage(index) {
+            const message = christmasMessages[index];
+            if (!message) return;
+
+            document.getElementById("giftSelection").style.display = "none";
+            document.getElementById("messageView").style.display = "block";
+            document.getElementById("messageNumber").textContent =
+                `MESSAGE ${String(index + 1).padStart(2, "0")} OF 12`;
+            document.getElementById("messageTitle").textContent = message.title;
+            document.getElementById("messageText").textContent = message.text;
+            const portrait = document.getElementById("messagePortrait");
+            portrait.src = message.image;
+            portrait.alt = `Photo for Christmas message ${index + 1}`;
+            document.querySelector(".popup-content").scrollTop = 0;
+        }
+
+
+        // CLOSE THE CHRISTMAS EXPERIENCE
+        function closeGift() {
+            document.getElementById("popup").style.display = "none";
+            document.getElementById("giftButton").focus({ preventScroll: true });
+        }
+
+
+        // CLOSE THE POPUP WITH THE ESCAPE KEY
+        document.addEventListener("keydown", event => {
+            const popup = document.getElementById("popup");
+            if (event.key === "Escape" && popup.style.display === "flex") {
+                closeGift();
+            }
+        });
+
+
+        // CONFETTI CELEBRATION
+
+        function createConfetti() {
+
+            for (let i = 0; i < 150; i++) {
+
+                const confetti =
+                    document.createElement("div");
+
+                confetti.className = "confetti";
+
+                confetti.style.left =
+                    Math.random() * 100 + "vw";
+
+                confetti.style.background = colors[
+                    Math.floor(Math.random() * colors.length)
+                ];
+
+                confetti.style.animationDuration =
+                    Math.random() * 3 + 2 + "s";
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
